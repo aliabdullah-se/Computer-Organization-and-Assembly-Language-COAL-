@@ -32,6 +32,8 @@ PolyFunc:
     mov si, [bp+4]     ; Address of coefficients
     mov bx, [bp+6]     ; X
     mov cx, [bp+8]     ; Degree N
+    ; Degree zero still has one coefficient. Include the constant term when calculating the
+    ; loop count.
     inc cx             ; Number of coefficients = N+1
 
     mov di, 1          ; Current power = X^0
