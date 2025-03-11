@@ -15,6 +15,8 @@ start:
     push word [X]
     push word Coefficients
     call PolyFunc
+    ; The near return leaves three word arguments on the caller's stack. Reclaim all six bytes
+    ; together.
     add sp, 6
 
     mov ax, 0x4C00
