@@ -5,6 +5,8 @@ arr: db 7,4,8,2,7,7,9,5,6,1
 
 start:
     mov  si, arr
+    ; The first byte initializes both candidates, leaving nine unread elements in this
+    ; ten-byte sample.
     mov  cx, 9            ; 10 elements, first one is the seed
     mov  bl, [si]         ; BL = max
     mov  bh, bl           ; BH = min
