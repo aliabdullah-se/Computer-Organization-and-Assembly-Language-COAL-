@@ -25,6 +25,8 @@ endbar: db ' |',13,10,'$'
 
 ; ---------- Activity 1 ----------
 LoadMN:
+    ; Writing only into Mr2 and Mr3 leaves a zero border around the roll digits for edge
+    ; windows.
     mov al,[roll]
     mov [a],al
     mov [Mr2+1],al
