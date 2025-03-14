@@ -29,6 +29,8 @@ outer:
     mov  al, [bx+si]      ; current element
     xor  di, di           ; j = 0
 inner:
+    ; Only the compact prefix participates in the search. Positions between DX and SI can
+    ; contain stale duplicates.
     cmp  di, dx           ; search only the kept part arr[0..w-1]
     jae  unique
     cmp  al, [bx+di]
