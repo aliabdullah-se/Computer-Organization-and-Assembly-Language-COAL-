@@ -11,6 +11,7 @@ start:
     mov si, 0           ; Initialize array pointer to 0
 
 outer_loop:
+    ; LOOP consumes CX. Keep a separate copy of the original value in BX for every addition.
     mov cx, [Array1+si] ; Load the number into CX (for inner loop counter)
     mov bx, [Array1+si] ; Load the number into BX (for addition)
     mov ax, 0           ; Clear accumulator (AX will hold the square)
