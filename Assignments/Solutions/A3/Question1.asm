@@ -74,6 +74,8 @@ statOfArray:
     mov ax, [si]            ; min = first element
     mov [bp+8], ax
 
+    ; Scaling the length points one word past the array. Subtract two bytes to fetch the
+    ; maximum.
     mov bx, [bp+4]
     shl bx, 1               ; bx = length * 2 (bytes)
     mov ax, [si+bx-2]       ; max = last element
