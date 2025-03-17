@@ -17,6 +17,8 @@ BubbleSort:
     push si
 
     mov cx, [bp+4]          ; cx = length
+    ; With fewer than two words there is no pair. Decrementing a zero count first would wrap
+    ; it to FFFFh.
     cmp cx, 1
     jbe sortDone            ; 0 or 1 element, nothing to sort
     dec cx                  ; passes = length - 1
