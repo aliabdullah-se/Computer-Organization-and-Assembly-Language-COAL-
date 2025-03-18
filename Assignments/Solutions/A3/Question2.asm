@@ -52,6 +52,8 @@ printNumbers:
 
     mov cx, [bp+4]          ; cx = how many numbers
     lea si, [bp+6]          ; si -> first number to print
+    ; Check before reading through SI. With zero arguments BP+6 is already outside the
+    ; argument list.
     cmp cx, 0
     je finish
 
