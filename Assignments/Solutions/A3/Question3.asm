@@ -49,6 +49,8 @@ start:
     xor di, di
     mov ax, 0x0720
     mov cx, 2000
+    ; REP STOSW must advance from offset zero. Leaving DF set would wrap the next store below
+    ; the screen buffer.
     cld
     rep stosw
 
