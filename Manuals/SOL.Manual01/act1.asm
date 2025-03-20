@@ -172,6 +172,7 @@ pop ds ; read ds of new process
 iret ; return to new process
 start: xor ax, ax
 mov es, ax ; point es to IVT base
+; Mask interrupts during both vector writes so a tick cannot use a mixed address.
 cli
 mov word [es:8*4], timer
 mov [es:8*4+2], cs ; hook timer interrupt
