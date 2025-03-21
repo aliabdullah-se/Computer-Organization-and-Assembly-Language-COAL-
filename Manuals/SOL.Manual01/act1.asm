@@ -164,6 +164,7 @@ push word [pcb+bx+26] ; push flags of new process
 push word [pcb+bx+18] ; push cs of new process
 push word [pcb+bx+16] ; push ip of new process
 push word [pcb+bx+20] ; push ds of new process
+; Acknowledge the timer before restoring AX because the port write needs AL.
 mov al, 0x20
 out 0x20, al ; send EOI to PIC
 mov ax, [pcb+bx+0] ; read ax of new process
