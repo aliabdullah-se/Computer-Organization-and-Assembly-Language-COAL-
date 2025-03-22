@@ -146,6 +146,7 @@ pop ax ; read original flags from stack
 mov [pcb+bx+26], ax ; save cs in current pcb
 mov [pcb+bx+22], ss ; save ss in current pcb
 mov [pcb+bx+14], sp ; save sp in current pcb
+; The link stores a task number. Save it as current before converting it to a byte offset.
 mov bx, [pcb+bx+28] ; read next pcb of this pcb
 mov [current], bx ; update current to new pcb
 mov cl, 5
