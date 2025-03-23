@@ -134,6 +134,7 @@ mov [pcb+bx+8], si ; save si in current pcb
 mov [pcb+bx+10], di ; save di in current pcb
 mov [pcb+bx+12], bp ; save bp in current pcb
 mov [pcb+bx+24], es ; save es in current pcb
+; BX was saved before it became a record offset. Recover its original value through AX.
 pop ax ; read original bx from stack
 mov [pcb+bx+2], ax ; save bx in current pcb
 pop ax ; read original ds from stack
