@@ -100,6 +100,8 @@ add si, 256*2+stack ; end of stack for this thread
 mov ax, [bp+4] ; read parameter for subroutine
 sub si, 2 ; decrement thread stack pointer
 mov [si], ax ; pushing param on thread stack
+; Leave room for the return address a normal CALL would push. The task expects its argument at
+; BP+4.
 sub si, 2 ; space for return address
 mov [pcb+bx+14], si ; save si in pcb space for sp
 ; Bit 9 enables maskable interrupts when the saved flags are restored, allowing the new task
