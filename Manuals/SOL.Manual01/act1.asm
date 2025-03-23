@@ -105,6 +105,8 @@ mov [pcb+bx+14], si ; save si in pcb space for sp
 ; Bit 9 enables maskable interrupts when the saved flags are restored, allowing the new task
 ; to be preempted.
 mov word [pcb+bx+26], 0x0200 ; initialize thread flags
+; Insert after slot zero. Copy the old link first so the rest of the runnable list stays
+; reachable.
 mov ax, [pcb+28] ; read next of 0th thread in ax
 mov [pcb+bx+28], ax ; set as next of new thread
 mov ax, [nextpcb] ; read new thread index
