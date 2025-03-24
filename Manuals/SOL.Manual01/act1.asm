@@ -81,6 +81,8 @@ push bx
 push cx
 push si
 mov bx, [nextpcb] ; read next available pcb index
+; Slot zero represents the initial context. Only indices 1 through 31 are available to new
+; workers.
 cmp bx, 32 ; are all PCBs used
 je exit ; yes, exit
 ; The task index selects a 32-byte PCB and a separate 512-byte stack slot.
