@@ -59,6 +59,8 @@ push ax
 push bx
 mov ax, [bp+4] ; load line number parameter
 mov bx, 70 ; use column number 70
+; The counter lives in the task's own stack frame so each worker maintains an independent
+; count.
 mov word [bp-2], 0 ; initialize local variable
 printagain: push ax ; line number
 push bx ; column number
