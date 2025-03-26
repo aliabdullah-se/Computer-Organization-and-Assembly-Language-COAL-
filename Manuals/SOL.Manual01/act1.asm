@@ -37,6 +37,8 @@ div bx ; divide by 10
 add dl, 0x30 ; convert digit into ascii value
 cmp dl, 0x39 ; is the digit an alphabet
 jbe skipalpha ; no, skip addition
+; After adding '0', remainder 10 becomes a colon. Seven more character codes move it to
+; uppercase A.
 add dl, 7 ; yes, make in alphabet code
 skipalpha: mov dh, 0x07 ; attach normal attribute
 mov [es:di], dx ; print char on screen
