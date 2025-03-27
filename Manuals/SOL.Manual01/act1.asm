@@ -30,6 +30,8 @@ add di, 8 ; to end of number location
 mov ax, 0xb800
 mov es, ax ; point es to video base
 mov ax, [bp+4] ; load number in ax
+; Four divisions by 16 cover a word. Continuing after AX reaches zero pads the display on the
+; left.
 mov bx, 16 ; use base 16 for division
 mov cx, 4 ; initialize count of digits
 nextdigit: mov dx, 0 ; zero upper half of dividend
