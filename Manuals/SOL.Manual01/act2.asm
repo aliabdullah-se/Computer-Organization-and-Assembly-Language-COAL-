@@ -222,6 +222,8 @@ do_switch:
     push word [pcb+bx+26]       ; push flags of new process
     push word [pcb+bx+18]       ; push cs of new process
     push word [pcb+bx+16]       ; push ip of new process
+    ; Save DS above the interrupt frame. Remaining PCB reads still need the scheduler's data
+    ; segment.
     push word [pcb+bx+20]       ; push ds of new process
 
     mov al, 0x20
