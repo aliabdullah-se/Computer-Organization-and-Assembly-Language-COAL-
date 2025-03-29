@@ -216,6 +216,8 @@ do_switch:
     mov di, [pcb+bx+10]         ; read di of new process
     mov bp, [pcb+bx+12]         ; read bp of new process
     mov es, [pcb+bx+24]         ; read es of new process
+    ; Switch stacks before building the return frame so IRET consumes the incoming task's
+    ; state.
     mov ss, [pcb+bx+22]         ; read ss of new process
     mov sp, [pcb+bx+14]         ; read sp of new process
 
