@@ -204,6 +204,7 @@ do_switch:
     mov [pcb+bx+22], ss         ; save ss in current pcb
     mov [pcb+bx+14], sp         ; save sp in current pcb
 
+    ; The link at offset 28 selects the next worker even if its slot number is lower.
     mov bx, [pcb+bx+28]         ; read next pcb of this pcb
     mov [current], bx           ; update current to new pcb
 
