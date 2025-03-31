@@ -182,6 +182,7 @@ do_switch:
     shl bx, 1
     shl bx, 1                   ; multiply by 32 for pcb start
 
+    ; AX already contains iteration_count here. The interrupted AX was never saved on entry.
     mov [pcb+bx+0], ax          ; save ax in current pcb
     mov [pcb+bx+4], cx          ; save cx in current pcb
     mov [pcb+bx+6], dx          ; save dx in current pcb
