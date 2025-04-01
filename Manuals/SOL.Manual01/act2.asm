@@ -148,6 +148,8 @@ exit:
 timer:
     push ds
     push bx
+    ; The interrupt can arrive with a different data segment active. Use the handler's segment
+    ; for scheduler variables.
     push cs
     pop ds                      ; initialize ds to data segment
 
