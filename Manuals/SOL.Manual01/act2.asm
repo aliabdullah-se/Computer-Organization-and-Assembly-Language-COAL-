@@ -77,6 +77,7 @@ mytask:
 
     mov ax, [bp+4]              ; load line number parameter (thread number x)
     mov bx, 0                   ; use column number 0 (CHANGED from 70)
+    ; Each worker counts on its own row. The local word wraps after 65535 increments.
     mov word [bp-2], 0          ; initialize local variable
 
 printagain:
