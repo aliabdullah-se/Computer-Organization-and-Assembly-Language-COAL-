@@ -120,6 +120,8 @@ initpcb:
     mov si, [nextpcb]           ; read this pcb index
     mov cl, 9
     shl si, cl                  ; multiply by 512
+    ; Add one slot to reach the upper boundary of the descending stack before placing the
+    ; argument.
     add si, 256*2+stack         ; end of stack for this thread
 
     mov ax, [bp+4]              ; read parameter for subroutine
