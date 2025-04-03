@@ -41,6 +41,7 @@ printnum:
     mov cx, 0
 
 nextdigit:
+    ; Enter the division loop even for zero so a newly started worker displays a digit.
     mov dx, 0
     div bx
     add dl, 0x30
