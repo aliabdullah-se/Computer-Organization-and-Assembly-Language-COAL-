@@ -29,6 +29,8 @@ printnum:
     mov ax, 0xb800
     mov es, ax
 
+    ; Convert row and column to a cell number before accounting for the two video bytes per
+    ; cell.
     mov ax, [bp+8]              ; line number
     mov bx, 80
     mul bx
