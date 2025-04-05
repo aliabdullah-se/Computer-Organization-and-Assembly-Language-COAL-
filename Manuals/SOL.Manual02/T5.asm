@@ -13,6 +13,8 @@
 
     add ax, bx           ;   0     1     0    0
 
+    ; Adding F001h to 0FFFh produces 10000h. The word result is zero with both carry and zero
+    ; flags set.
     add bx, 0xF001       ;   1     1     0    0
 
     mov ax, 0x4c00
