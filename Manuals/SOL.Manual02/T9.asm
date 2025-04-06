@@ -13,6 +13,8 @@ start:
 
 ; BX is the fixed addend and CX is the number of additions.
 sq_loop:
+    ; The body executes before the counter test. Zero input returns zero but takes 65536
+    ; iterations.
     add ax, bx        ; Adding num to AX
     loop sq_loop      ; Repeating 'num' times
 
