@@ -15,6 +15,8 @@ start:
     jl freezing
     cmp ax, 24
     jle cold
+    ; Temperatures through 24 have already branched away. The sample 45 therefore selects
+    ; category 3.
     cmp ax, 69
     jle moderate
     jmp hot
