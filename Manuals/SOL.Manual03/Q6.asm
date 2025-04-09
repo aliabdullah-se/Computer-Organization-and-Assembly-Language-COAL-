@@ -43,6 +43,8 @@ inner_loop:
     mov [si + 2], ax
 
 no_swap:
+    ; Advance the address by one word and the logical index by one element even without a
+    ; swap.
     add si, 2
     inc word [j]
     jmp inner_loop                ; unconditional jump back to inner loop
