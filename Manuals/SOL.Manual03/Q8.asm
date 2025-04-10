@@ -21,6 +21,7 @@ array_loop:
     je array_done             ; conditional jump: processed all elements
 
     mov ax, [si]                ; current array element
+    ; Restart the search for each element. Input order need not follow Fibonacci table order.
     mov bx, fib
     mov cx, 0                     ; fib table index counter
 
