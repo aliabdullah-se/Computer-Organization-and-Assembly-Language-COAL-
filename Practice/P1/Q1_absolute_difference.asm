@@ -24,6 +24,8 @@ x_greater:
     sub ax, bx
 
 store:
+    ; A signed difference can have magnitude above 32767. Inspect the result as an unsigned
+    ; word.
     mov [result], ax
 
     mov ax, 0x4c00
