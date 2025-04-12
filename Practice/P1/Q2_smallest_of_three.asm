@@ -16,6 +16,8 @@ start:
     mov ax, bx        ; ax = min(nums[0], nums[1])
 
 skip1:
+    ; AX holds the smaller of the first two words. Comparing it with DX completes the minimum
+    ; in two comparisons.
     cmp ax, dx
     jb skip2
     mov ax, dx          ; ax = min(ax, nums[2])
