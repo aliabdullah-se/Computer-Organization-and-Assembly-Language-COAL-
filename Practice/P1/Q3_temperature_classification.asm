@@ -13,6 +13,8 @@ start:
     jl freezing
     cmp ax, 24
     jle cold
+    ; Test both sides of this boundary. A value of 69 selects category 3 and 70 falls through
+    ; to category 4.
     cmp ax, 69
     jle moderate
     jmp hot
