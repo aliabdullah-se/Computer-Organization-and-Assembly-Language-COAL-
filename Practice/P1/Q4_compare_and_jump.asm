@@ -19,6 +19,8 @@ increment:
     jmp done
 
 decrement:
+    ; Equality reaches this path too. Identical inputs of 30 leave num1 at 29 and num2
+    ; unchanged.
     dec word [num1]
 
 done:
