@@ -18,6 +18,8 @@ loop_start:
 
     mov ax, [num]
     mov dx, [counter]
+    ; MUL replaces the counter in DX with the high product word. Advance the counter in
+    ; memory.
     mul dx                    ; ax = num * counter
     mov [bx], ax
     add bx, 2
