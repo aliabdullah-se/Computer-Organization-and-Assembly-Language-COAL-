@@ -20,6 +20,8 @@ outer_loop:
 
     ; Each completed pass fixes a largest remaining value at the right end.
     mov word [j], 0
+    ; Reset SI to the first pair on each pass. A small value can move left just one position
+    ; per pass.
     mov si, arr
 
 inner_loop:
