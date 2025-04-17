@@ -43,5 +43,6 @@ next_element:
     jmp array_loop                       ; unconditional jump back to array loop
 
 array_done:
+    ; The sample matches 5, 8, 13, 21, 34 and 55. Inspect sum for 136 decimal, or 0088h.
     mov ax, 0x4c00
     int 0x21
