@@ -7,6 +7,7 @@
     mov ax, 0
     mov al, [num1]
     mov ax, 0
+    ; Loading num1's low byte into AH with AL cleared yields 0200h even though num1 is 0102h.
     mov ah, [num1]
     mov ax, 0
 
