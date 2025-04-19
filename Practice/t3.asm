@@ -27,6 +27,7 @@
 
 ; Incrementing the sum variable
 
+    ; The words total 10 and the bytes total 32. Inspect sum for 002Ah after the store.
     mov [sum], ax ; now the sum variable has the accumulated sum of all the numbers
 
 ;The Final Accumulated sum is 42 and it is 0x2A
