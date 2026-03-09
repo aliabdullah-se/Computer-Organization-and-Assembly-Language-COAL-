@@ -43,6 +43,8 @@ calculate:
     mul di             ; AX * DI -> DX:AX
     add [Result], ax   ; Add current term to result
 
+    ; At entry to iteration k, DI holds X to the power k. Advance it only after adding that
+    ; term to the sum.
     mov ax, di
     mul bx             ; Calculate next power
     mov di, ax
