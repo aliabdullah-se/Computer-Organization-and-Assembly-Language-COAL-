@@ -26,6 +26,8 @@ PrintPlus:
     mov cx, [bp+4]         ; Horizontal length = 40
 
 ; A text cell uses the low byte for the character and the high byte for its color.
+; The last horizontal store lands at offset 1518, the cell at row 9, column 39. DI advances
+; once more after it.
 horizontal:
     mov word [es:di], 0x0F2A ; White asterisk
     add di, 2
