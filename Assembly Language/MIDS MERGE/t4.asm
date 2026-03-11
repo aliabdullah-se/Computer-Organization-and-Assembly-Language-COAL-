@@ -25,6 +25,8 @@ PrintPlus:
 
     ; Horizontal line: row 9, column 0
     mov di, 1440        ; 2 * (9 * 80 + 0)
+    ; Both strokes consume CX down to zero. Each length must be positive because the store
+    ; precedes the LOOP test.
     mov cx, [bp+4]      ; Length = 40
 
 horizontal:
