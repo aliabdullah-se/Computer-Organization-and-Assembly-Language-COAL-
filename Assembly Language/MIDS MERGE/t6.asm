@@ -120,6 +120,8 @@ col:
     call PrintNum
     add bx, 2
     dec si
+    ; SI counts columns left in this row. Branch before printing a comma after the third
+    ; value.
     jz  endrow
     mov dx, comma
     mov ah, 9
