@@ -86,6 +86,7 @@ PrintNum:
     push dx
     mov bx, 10
     xor cx, cx
+; Divide before testing the quotient so a zero input still pushes one printable digit.
 p1: xor dx, dx
     div bx
     push dx
