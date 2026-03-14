@@ -67,6 +67,8 @@ cj:
     mov al,[Mr1+bx+5]
     mul byte [Nr2+1]
     add dx, ax
+    ; Each roll digit is at most 9. Four products can sum to 324, so an eight-bit accumulator
+    ; would lose valid results.
     mov [bp], dx            ; store O[i][j]
     ; Consecutive output cells are two bytes apart, including across row boundaries.
     add bp, 2
