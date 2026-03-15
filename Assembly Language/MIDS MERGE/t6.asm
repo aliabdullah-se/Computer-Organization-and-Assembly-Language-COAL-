@@ -52,6 +52,8 @@ ci:
     xor di, di              ; j = 0
 cj:
     xor dx, dx              ; sum = 0
+    ; A four-byte source row puts the second pair of samples at offsets 4 and 5 from the
+    ; window origin.
     mov bx, si
     shl bx, 2
     add bx, di              ; bx = i*4 + j  (top-left of window)
