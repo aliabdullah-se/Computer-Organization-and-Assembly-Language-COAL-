@@ -13,6 +13,7 @@ start:
 ; BL and BH retain the unsigned extrema of the prefix already scanned.
 next:
     mov  al, [si]
+    ; A byte such as FFh would outrank every sample digit here. JBE reads it as 255.
     cmp  al, bl
     jbe  notmax           ; al <= max, skip
     mov  bl, al
