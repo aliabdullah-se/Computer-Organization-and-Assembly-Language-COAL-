@@ -49,6 +49,8 @@ fill:
 fl:
     cmp  si, cx
     jae  fdone
+    ; FFh could itself be a retained byte. Use the returned length to locate the end of the
+    ; data.
     mov  byte [bx+si], -1
     inc  si
     jmp  fl
