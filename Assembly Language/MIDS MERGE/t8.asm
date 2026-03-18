@@ -17,6 +17,8 @@ RemoveDup:
 
     mov  bx, [bp+4]       ; array base
     mov  cx, [bp+6]       ; original size
+    ; The read and write indices both skip the first byte. This initialization assumes at
+    ; least one input element.
     mov  dx, 1            ; w = write index (arr[0] always stays)
     mov  si, 1            ; i = read index
 
