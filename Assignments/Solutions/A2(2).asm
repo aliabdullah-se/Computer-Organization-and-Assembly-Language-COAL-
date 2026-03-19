@@ -13,6 +13,8 @@ start:
 
 ; Seeding from the first item also works when every input is negative.
 check_next:
+    ; SI begins at the seed and advances before each read. The nine comparisons cover offsets
+    ; 2 through 18.
     add si, 2             ; Move pointer forward by 2 bytes to the next number
     ; The last comparison pits 12 against FFF0h (-16). Signed JGE keeps
     ; 12 even though the other operand has the larger unsigned value.
