@@ -26,6 +26,8 @@ inner_loop:
     loop inner_loop     ; CX automatically decrements; jumps if CX != 0
 
 save_result:
+    ; Sharing SI keeps input and output indices aligned, including the zero that bypasses the
+    ; inner loop.
     mov [Array2+si], ax ; Store the calculated square into Array 2
     add si, 2           ; Move pointer to the next 16-bit word (2 bytes)
     dec dx              ; Subtract 1 from our outer loop counter
