@@ -27,6 +27,8 @@ outerLoop:
 
 innerLoop:
     mov ax, [si]
+    ; JBE orders the words as unsigned values. The reported endpoints inherit that ordering
+    ; from this comparison.
     cmp ax, [si+2]
     jbe noSwap
     xchg ax, [si+2]         ; swap the two elements
