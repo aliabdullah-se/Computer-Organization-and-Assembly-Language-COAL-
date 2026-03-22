@@ -23,6 +23,8 @@ BubbleSort:
 
 outerLoop:
     mov si, [bp+6]          ; si = start of array
+    ; Copy the pass length to DX for the inner loop. CX must survive to shorten the next pass
+    ; by one comparison.
     mov dx, cx              ; comparisons in this pass
 
 innerLoop:
