@@ -15,6 +15,8 @@ printNumber:
     mov bx, 10
     xor cx, cx              ; digit counter
 nextDigit:
+    ; DIV uses DX:AX. The previous remainder would become the next dividend's high word if DX
+    ; were left intact.
     xor dx, dx
     div bx                  ; ax = ax / 10, dx = remainder
     add dl, '0'
