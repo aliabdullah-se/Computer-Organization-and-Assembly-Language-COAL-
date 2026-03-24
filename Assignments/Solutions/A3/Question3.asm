@@ -30,6 +30,8 @@ delay:
     push dx
     mov cx, 4               ; outer counter
 outer:
+    ; Reload DX on each outer pass. The delay depends on emulated CPU speed because it counts
+    ; instructions.
     mov dx, 0xFFFF          ; inner counter
 inner:
     dec dx
