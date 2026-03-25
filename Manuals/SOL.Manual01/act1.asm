@@ -100,6 +100,8 @@ sub si, 2 ; decrement thread stack pointer
 mov [si], ax ; pushing param on thread stack
 sub si, 2 ; space for return address
 mov [pcb+bx+14], si ; save si in pcb space for sp
+; Bit 9 enables maskable interrupts when the saved flags are restored, allowing the new task
+; to be preempted.
 mov word [pcb+bx+26], 0x0200 ; initialize thread flags
 mov ax, [pcb+28] ; read next of 0th thread in ax
 mov [pcb+bx+28], ax ; set as next of new thread
