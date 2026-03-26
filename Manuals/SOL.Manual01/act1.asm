@@ -92,6 +92,8 @@ mov ax, [bp+6] ; read offset parameter
 mov [pcb+bx+16], ax ; save in pcb space for ip
 mov [pcb+bx+22], ds ; set stack to our segment
 mov si, [nextpcb] ; read this pcb index
+; Each thread gets 256 words. Shift by nine for its byte offset and start at the high end
+; because PUSH grows downward.
 mov cl, 9
 shl si, cl ; multiply by 512
 add si, 256*2+stack ; end of stack for this thread
