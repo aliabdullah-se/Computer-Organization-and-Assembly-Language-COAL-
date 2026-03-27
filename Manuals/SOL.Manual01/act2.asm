@@ -157,6 +157,8 @@ timer:
     ; check if we've completed n iterations
     ; This budget is measured in timer interrupts before a context switch.
     mov ax, [iteration_count]
+    ; The counter advances in the timer handler, so n measures timer interrupts rather than
+    ; iterations of the worker code.
     cmp ax, [n]                 ; compare with global n
     jae do_switch               ; if count >= n, do the switch
 
