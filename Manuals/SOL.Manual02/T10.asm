@@ -10,6 +10,8 @@ start:
     mov word [bx], 0      ; Fib[0] = 0
     mov word [bx + 2], 1  ; Fib[1] = 1
 
+    ; For the two seeded words, the recurrence needs exactly two fewer iterations than the
+    ; number of output slots.
     mov cx, 8         ; 8 remaining terms to calculate
     mov si, 4         ; Offset for Fib[2]
 
