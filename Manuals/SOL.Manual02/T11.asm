@@ -7,6 +7,8 @@ Array1: dw 1, 2, 3, 4, 5, 6
 Array2: dw 0, 0, 0, 0, 0, 0
 
 start:
+    ; For N words, pair a count of N with a starting source offset of 2 times (N - 1). Here
+    ; those values are 6 and 10.
     mov cx, 6         ; Looping counter for 6 elements
     mov si, 10        ; Offset of the last element in Array1 (5th index * 2 bytes)
     mov di, 0         ; Offset of the first element in Array2
