@@ -15,6 +15,8 @@ reverse_loop:
     dec si                ; Moving backward by 1 byte in source array
     add di, 2             ; Moving forward by 2 bytes in destination word array
 
+    ; SUB sets ZF from the remaining count, replacing the flags left by the pointer arithmetic
+    ; before JNZ.
     sub cx, 1             ; Decrementing loop counter
     jnz reverse_loop      ; Jumping back if CX is not zero
 
