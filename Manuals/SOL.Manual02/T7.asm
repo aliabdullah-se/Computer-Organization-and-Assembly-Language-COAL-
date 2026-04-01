@@ -15,6 +15,8 @@ start:
 ; ADD sees CX before LOOP decrements it, so a positive N sums from N down to 1.
 sum_loop:
     add ax, cx        ; Adding current value of CX to AX
+    ; For positive N, 361 is the last count whose triangular sum fits in an unsigned word. At
+    ; 362 the sum reaches 65703.
     loop sum_loop     ; Decrementing CX and loop if not zero
 
     mov [sum], ax     ; Storing the final result in memory
