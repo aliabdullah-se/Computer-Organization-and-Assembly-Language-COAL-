@@ -20,6 +20,8 @@ freq_loop:
     jne skip_inc         ; If not equal, skip the increment
     inc dx               ; If equal, increment frequency counter
 
+; Both the hit and miss paths must advance BX. Skipping the step on a match would count the
+; same word again.
 skip_inc:
     add bx, 2         ; Moving to the next word (2 bytes forward)
     loop freq_loop    ; Repeating for all elements
