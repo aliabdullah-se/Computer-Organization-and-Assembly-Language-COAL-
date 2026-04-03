@@ -15,6 +15,8 @@ start:
     jg x_greater
 
     ; else branch: result = y - x
+    ; With x = 25 and y = 40 this path reloads the larger value first, leaving 000Fh for the
+    ; store.
     mov ax, bx
     sub ax, [x]
     jmp store
