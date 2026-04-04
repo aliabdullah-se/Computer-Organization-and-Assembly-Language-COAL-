@@ -14,6 +14,8 @@ start:
     jg increment
     jmp decrement
 
+; INC changes the word in memory. AX still contains the original num1, so inspect memory to
+; see the updated 51.
 increment:
     inc word [num1]
     jmp done
