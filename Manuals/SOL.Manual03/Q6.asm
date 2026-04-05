@@ -26,6 +26,8 @@ inner_loop:
     mov ax, [j]
     mov bx, [n]
     dec bx
+    ; The last valid j is n - 2 - i because each comparison also reads the word immediately to
+    ; its right.
     sub bx, [i]              ; bx = (n-1-i) = comparisons remaining this pass
     cmp ax, bx
     jge inner_done            ; conditional jump: end of this pass
