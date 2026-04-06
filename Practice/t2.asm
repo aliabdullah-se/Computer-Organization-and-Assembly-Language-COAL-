@@ -12,6 +12,8 @@
 
     mov ax, num2
     mov ax, 0
+    ; num2 supplies 03h and the adjacent doubleword starts with 07h. A word load here
+    ; therefore yields 0703h.
     mov ax, [num2]
     mov ax, 0
     mov al, [num2]
