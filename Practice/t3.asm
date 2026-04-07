@@ -16,6 +16,8 @@
     mov bh, 0 ;initialzes the bh register as 0 so it is cleared manually
     add bl, [num2 + 2] ;added the 21 + 5 = 26 in bl the lower bytes of bx register
     mov bh, 0 ;initialzes the bh register as 0 so it is cleared manually
+    ; Only BL participates in these additions. Clearing BH does not propagate any carry out of
+    ; the low byte.
     add bl, [num2 + 3] ;added the 26 + 6 = 32 in bl the lower byte of bx register
 
 ; Finally accumalution of the sum as the ax, bx registers
