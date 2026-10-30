@@ -14,6 +14,8 @@ start:
 ; Seeding from the first item also works when every input is negative.
 check_next:
     add si, 2             ; Move pointer forward by 2 bytes to the next number
+    ; The last comparison pits 12 against FFF0h (-16). Signed JGE keeps
+    ; 12 even though the other operand has the larger unsigned value.
     cmp ax, [Array1+si]   ; Compare current champion (AX) with the new challenger
     jge skip_update       ; Signed jump: If champion is Greater or Equal, do nothing
 
