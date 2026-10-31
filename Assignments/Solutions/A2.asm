@@ -15,6 +15,8 @@ outer_loop:
     mov bx, [Array1+si] ; Load the number into BX (for addition)
     mov ax, 0           ; Clear accumulator (AX will hold the square)
 
+    ; LOOP decrements CX before testing it. Without this branch the zero
+    ; entry would run through 65536 additions before storing the same result.
     cmp cx, 0           ; Check if the number is 0 (The Zero Trap)
     jz save_result      ; If 0, skip the addition loop (square of 0 is 0)
 
