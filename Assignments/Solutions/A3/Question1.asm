@@ -89,6 +89,8 @@ statOfArray:
     ret 4                   ; remove the 2 input parameters
 
 start:
+    ; The initial AX contents do not matter. The callee overwrites these
+    ; slots and RET 4 removes only the length and offset above them.
     push ax                 ; space for median
     push ax                 ; space for max
     push ax                 ; space for min
