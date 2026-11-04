@@ -60,7 +60,8 @@ printLoop:
     loop printLoop
 
 finish:
-    ; clean the stack: count + all numbers, then return
+    ; With three arguments the return address moves to BP+10. RET then
+    ; leaves SP at BP+12, just beyond the entire argument block.
     mov bx, [bp+4]
     shl bx, 1               ; bx = count * 2
     add bx, bp
