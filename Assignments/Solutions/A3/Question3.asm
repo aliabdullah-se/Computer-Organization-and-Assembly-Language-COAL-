@@ -73,6 +73,8 @@ backward:                   ; moving back to the corners
     call hide
     cmp si, 0
     jne backward
+    ; The backward pass just displayed columns 0 and 79. Start the next
+    ; frame one cell inward so the endpoints do not linger for two delays.
     inc si                  ; start the forward trip again
     dec bx
     jmp forward
