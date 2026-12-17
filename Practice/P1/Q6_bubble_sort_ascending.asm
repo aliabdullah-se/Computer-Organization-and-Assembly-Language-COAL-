@@ -17,6 +17,8 @@ outer_loop:
     cmp ax, bx
     jge outer_done          ; conditional jump: stop when i >= n-1
 
+
+    ; Each completed pass fixes a largest remaining value at the right end.
     mov word [j], 0
     mov si, arr
 
