@@ -1,52 +1,54 @@
 [org 0x0100]
-	
-mov ax, num1
-mov ax, 0 
-mov ax, [num1]
-mov ax, 0
-mov al, [num1]
-mov ax, 0
-mov ah, [num1]
-mov ax, 0	
 
-mov ax, num2
-mov ax, 0
-mov ax, [num2]
-mov ax, 0
-mov al, [num2]
-mov ax, 0
-mov ah, [num2]
-mov ax, 0
+; A bare label loads an offset. Brackets load memory at that offset.
+    mov ax, num1
+    mov ax, 0
+    mov ax, [num1]
+    mov ax, 0
+    mov al, [num1]
+    mov ax, 0
+    mov ah, [num1]
+    mov ax, 0
 
-mov ax, num3
-mov ax, 0
-mov ax, [num3]
-mov ax, 0
-mov al, [num3]
-mov ax, 0
-mov ah, [num3]
-mov ax, 0	
+    mov ax, num2
+    mov ax, 0
+    mov ax, [num2]
+    mov ax, 0
+    mov al, [num2]
+    mov ax, 0
+    mov ah, [num2]
+    mov ax, 0
 
-mov ax, num3+1
-mov ax, 0
-mov ax, [num3+1]
-mov ax, 0
-mov al, [num3+1]
-mov ax, 0
-mov ah, [num3+1]
-mov ax, 0	
+    mov ax, num3
+    mov ax, 0
+    mov ax, [num3]
+    mov ax, 0
+    mov al, [num3]
+    mov ax, 0
+    mov ah, [num3]
+    mov ax, 0
 
-mov ax, num3+2
-mov ax, 0
-mov ax, [num3+2]
-mov ax, 0
-mov al, [num3+2]
-mov ax, 0
-mov ah, [num3+2]
-mov ax, 0
+; Starting one byte into the doubleword shows how overlapping word reads behave.
+    mov ax, num3+1
+    mov ax, 0
+    mov ax, [num3+1]
+    mov ax, 0
+    mov al, [num3+1]
+    mov ax, 0
+    mov ah, [num3+1]
+    mov ax, 0
 
-mov ax, 0x4c00 ; terminate program
-int 0x21
+    mov ax, num3+2
+    mov ax, 0
+    mov ax, [num3+2]
+    mov ax, 0
+    mov al, [num3+2]
+    mov ax, 0
+    mov ah, [num3+2]
+    mov ax, 0
+
+    mov ax, 0x4c00 ; terminate program
+    int 0x21
 
 num1: dw 0102h
 num2: db 03h
