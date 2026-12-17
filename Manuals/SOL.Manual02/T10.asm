@@ -13,13 +13,14 @@ start:
     mov cx, 8         ; 8 remaining terms to calculate
     mov si, 4         ; Offset for Fib[2]
 
+; SI is a byte offset, so the prior word terms are two and four bytes back.
 fib_loop:
     mov ax, [bx + si - 4] ; Loading Fib[n-2]
     add ax, [bx + si - 2] ; Adding Fib[n-1]
     mov [bx + si], ax     ; Storing result in Fib[n]
-    
+
     add si, 2         ; Moving to the next word slot
     loop fib_loop
 
-    mov ax, 0x4c00    
+    mov ax, 0x4c00
     int 0x21
