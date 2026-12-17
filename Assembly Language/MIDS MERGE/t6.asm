@@ -42,6 +42,7 @@ LoadMN:
     ret
 
 ; ---------- Activity 2 ----------
+; Slide a 2x2 kernel over a 4x4 byte matrix to produce nine word sums.
 MatConv:
     mov bp, Or1             ; output pointer
     xor si, si              ; i = 0
@@ -65,6 +66,7 @@ cj:
     mul byte [Nr2+1]
     add dx, ax
     mov [bp], dx            ; store O[i][j]
+    ; Consecutive output cells are two bytes apart, including across row boundaries.
     add bp, 2
     inc di
     cmp di, 3
