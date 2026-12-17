@@ -11,11 +11,12 @@ start:
     mov bx, [num]     ; Number to add set to num
     mov ax, 0         ; Clearing accumulator
 
+; BX is the fixed addend and CX is the number of additions.
 sq_loop:
     add ax, bx        ; Adding num to AX
     loop sq_loop      ; Repeating 'num' times
 
     mov [square], ax  ; Storing the squared result
 
-    mov ax, 0x4c00    
+    mov ax, 0x4c00
     int 0x21
