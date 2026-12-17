@@ -8,6 +8,7 @@ category: dw 0
 start:
     mov ax, [temp]
 
+    ; Check the signed upper bounds in ascending order so each branch covers its own range.
     cmp ax, 0
     jl freezing
     cmp ax, 24
