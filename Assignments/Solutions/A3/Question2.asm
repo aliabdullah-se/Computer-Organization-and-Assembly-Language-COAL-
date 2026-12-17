@@ -23,6 +23,7 @@ nextDigit:
     cmp ax, 0
     jnz nextDigit
 
+; Division finds digits from right to left. Popping them prints most significant first.
 printDigits:
     pop dx
     mov ah, 2
@@ -71,10 +72,11 @@ finish:
     mov sp, bx              ; sp -> return address, everything above removed
     ret
 
+; The last number pushed is nearest the count, so output starts with 156.
 start:
-    push 134                ; first number to be printed
+    push 134                ; Printed last.
     push 189                ; second number to be printed
-    push 156                ; third number to be printed
+    push 156                ; Printed first.
     push 3                  ; total numbers to be printed
     call printNumbers
 
