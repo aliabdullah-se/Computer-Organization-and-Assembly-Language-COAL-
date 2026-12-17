@@ -9,6 +9,8 @@ start:
     mov  bl, [si]         ; BL = max
     mov  bh, bl           ; BH = min
     inc  si
+
+; BL and BH retain the unsigned extrema of the prefix already scanned.
 next:
     mov  al, [si]
     cmp  al, bl
