@@ -3,6 +3,7 @@
 jmp start
 
 ; Data Declaration
+; Store coefficients from the constant term through the highest power.
 Coefficients: dw 3, 4, 5
 X:            dw 2
 N:            dw 2
@@ -35,6 +36,7 @@ PolyFunc:
     mov di, 1          ; Current power = X^0
     mov word [Result], 0
 
+; Each multiplication contributes its low word, so the result wraps at 16 bits.
 calculate:
     mov ax, [si]       ; Load current coefficient
     mul di             ; AX * DI -> DX:AX
