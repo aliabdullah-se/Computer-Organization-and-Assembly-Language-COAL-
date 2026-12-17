@@ -10,6 +10,7 @@ start:
     mov bx, [nums + 2]
     mov dx, [nums + 4]
 
+    ; JB compares unsigned words. AX carries the smallest value seen so far.
     cmp ax, bx
     jb skip1
     mov ax, bx        ; ax = min(nums[0], nums[1])
