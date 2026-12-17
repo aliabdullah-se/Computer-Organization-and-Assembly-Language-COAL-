@@ -1,3 +1,4 @@
+; Routine template. The frame leaves a first word argument at [bp+4].
 Fib:
     push bp
     mov bp, sp
