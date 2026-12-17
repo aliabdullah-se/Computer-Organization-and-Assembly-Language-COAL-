@@ -33,6 +33,7 @@ fib_loop:
     inc cx
     jmp fib_loop                       ; unconditional jump back to fib check
 
+; A match exits this lookup, so repeated entries in the Fibonacci table cannot add it twice.
 found_match:
     add [sum], ax
 
