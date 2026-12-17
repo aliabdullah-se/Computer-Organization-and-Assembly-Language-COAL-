@@ -1,4 +1,4 @@
-;Task 6 
+;Task 6
 
 
 [org 0x0100]
@@ -14,6 +14,7 @@ start:
     mov dx, 0         ; DX will be the frequency counter
     mov ax, [target]  ; Loading target number into AX for comparison
 
+; AX remains the search key throughout. BX advances by bytes while CX counts elements.
 freq_loop:
     cmp ax, [array + bx] ; Comparing target with current array element
     jne skip_inc         ; If not equal, skip the increment
@@ -25,5 +26,5 @@ skip_inc:
 
     mov [freq], dx    ; Storing final frequency
 
-    mov ax, 0x4c00    
+    mov ax, 0x4c00
     int 0x21
