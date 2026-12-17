@@ -3,6 +3,7 @@
 jmp start
 
 ; show: draws A at column si and B at column bx (row 0)
+; Multiply each column by two to address its character and attribute word.
 show:
     mov di, si
     shl di, 1
@@ -49,6 +50,8 @@ start:
     cld
     rep stosw
 
+
+    ; The two columns move by opposite steps to stay mirrored across the screen.
     xor si, si              ; A starts at column 0
     mov bx, 79              ; B starts at column 79
 
