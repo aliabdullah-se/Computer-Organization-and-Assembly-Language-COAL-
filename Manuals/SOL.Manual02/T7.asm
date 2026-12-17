@@ -10,6 +10,7 @@ start:
     mov cx, [N]       ; Initializing loop counter with N
     mov ax, 0         ; Clearing AX to act as the accumulator
 
+; ADD sees CX before LOOP decrements it, so a positive N sums from N down to 1.
 sum_loop:
     add ax, cx        ; Adding current value of CX to AX
     loop sum_loop     ; Decrementing CX and loop if not zero
