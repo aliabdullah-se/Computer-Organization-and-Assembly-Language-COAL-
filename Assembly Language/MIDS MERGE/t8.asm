@@ -19,6 +19,8 @@ RemoveDup:
     mov  cx, [bp+6]       ; original size
     mov  dx, 1            ; w = write index (arr[0] always stays)
     mov  si, 1            ; i = read index
+
+; Scan left to right and keep the first occurrence of each byte in the compact prefix.
 outer:
     cmp  si, cx
     jae  fill
@@ -39,6 +41,7 @@ dup:
     inc  si
     jmp  outer
 
+; Preserve the allocated length and mark the unused suffix after compaction.
 fill:
     mov  si, dx           ; fill arr[w..size-1] with -1
 fl:
@@ -66,4 +69,4 @@ start:
     pop  ax               ; AX = new size = 7
     mov  [size], ax
     mov  ax, 0x4c00
-    int  0x21 
+    int  0x21
