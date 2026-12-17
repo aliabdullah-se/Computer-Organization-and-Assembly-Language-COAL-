@@ -25,6 +25,7 @@ PrintPlus:
     mov di, 1440           ; 2 * (9 * 80)
     mov cx, [bp+4]         ; Horizontal length = 40
 
+; A text cell uses the low byte for the character and the high byte for its color.
 horizontal:
     mov word [es:di], 0x0F2A ; White asterisk
     add di, 2
