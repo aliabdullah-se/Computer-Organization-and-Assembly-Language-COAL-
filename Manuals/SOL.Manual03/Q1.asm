@@ -10,6 +10,7 @@ start:
     mov ax, [x]
     mov bx, [y]
 
+    ; Compare as signed words to choose which operand is the larger one.
     cmp ax, bx
     jg x_greater
 
