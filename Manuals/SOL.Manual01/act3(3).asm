@@ -2,16 +2,19 @@
 
 [org 0x0100]
 
-mov ax, 5     ;pushing 5 to ax
-mov bx, 15    ;pushing 15 to bx
-mov cx, 25    ;pushing 25 to cx
+    mov ax, 5     ;pushing 5 to ax
+    mov bx, 15    ;pushing 15 to bx
+    mov cx, 25    ;pushing 25 to cx
 
-mov dx, cx    ; saving the cx
-mov cx, ax    ; pushing ax to cx
-mov ax, bx    ; pushing bx to ax
-mov bx, dx    ; pushing ds to bx
-add ax, 0x4c00 ; program termination
-int 0x21
+; Save the original CX in DX before overwriting any of the three values.
+    mov dx, cx    ; saving the cx
+    mov cx, ax    ; pushing ax to cx
+    mov ax, bx    ; pushing bx to ax
+    mov bx, dx    ; Restore the original CX into BX.
+
+; Check the rotated AX, BX, and CX before setting up DOS termination.
+    add ax, 0x4c00 ; program termination
+    int 0x21
 
 
 ;the rotation of three registers is done using a temporary register
