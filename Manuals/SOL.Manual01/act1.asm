@@ -83,6 +83,7 @@ push si
 mov bx, [nextpcb] ; read next available pcb index
 cmp bx, 32 ; are all PCBs used
 je exit ; yes, exit
+; The task index selects a 32-byte PCB and a separate 512-byte stack slot.
 mov cl, 5
 shl bx, cl ; multiply by 32 for pcb start
 mov ax, [bp+8] ; read segment parameter
@@ -153,6 +154,8 @@ mov bp, [pcb+bx+12] ; read bp of new process
 mov es, [pcb+bx+24] ; read es of new process
 mov ss, [pcb+bx+22] ; read ss of new process
 mov sp, [pcb+bx+14] ; read sp of new process
+
+; Rebuild the interrupt frame on the incoming task's stack for IRET.
 push word [pcb+bx+26] ; push flags of new process
 push word [pcb+bx+18] ; push cs of new process
 push word [pcb+bx+16] ; push ip of new process
