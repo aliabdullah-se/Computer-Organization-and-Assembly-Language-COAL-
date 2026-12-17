@@ -1,9 +1,9 @@
 [org 0x0100]
 
-jmp start
+    jmp start
 
 ; Data Declaration
-Array1: dw 3, -5, 7, 4, -9, 2, 1, 0, 12, -16 
+Array1: dw 3, -5, 7, 4, -9, 2, 1, 0, 12, -16
 Max: dw 0
 
 start:
@@ -11,6 +11,7 @@ start:
     mov ax, [Array1+si]   ; Load the very first number as our baseline "champion"
     mov cx, 9             ; Set loop counter for the 9 remaining numbers
 
+; Seeding from the first item also works when every input is negative.
 check_next:
     add si, 2             ; Move pointer forward by 2 bytes to the next number
     cmp ax, [Array1+si]   ; Compare current champion (AX) with the new challenger
@@ -21,7 +22,7 @@ check_next:
 skip_update:
     loop check_next       ; Automatically subtract 1 from CX and repeat if not zero
 
-    mov [Max], ax         ; Loop finished, store the absolute highest number into Max variable
+    mov [Max], ax         ; Store the greatest signed value.
 
-mov ax, 0x4c00            ; Terminate program safely
-int 0x21
+    mov ax, 0x4c00            ; Terminate program safely
+    int 0x21
