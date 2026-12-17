@@ -10,6 +10,7 @@ table: times 10 dw 0      ; will hold num*1, num*2, ... num*10
 start:
     mov bx, table          ; bx = pointer into table array
 
+; The inclusive counter range writes exactly as many words as the table reserves.
 loop_start:
     mov ax, [counter]
     cmp ax, [limit]
