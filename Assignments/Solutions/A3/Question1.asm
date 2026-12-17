@@ -78,6 +78,7 @@ statOfArray:
     mov bx, [bp+4]
     shr bx, 1               ; bx = length / 2 (middle index)
     shl bx, 1               ; convert index to bytes
+    ; An even count selects the upper of the two middle elements.
     mov ax, [si+bx]         ; median = middle element
     mov [bp+12], ax
 
@@ -97,6 +98,7 @@ start:
     push word [lenArray1]   ; array length
     call statOfArray
 
+    ; The callee removes its inputs and leaves the three result words for the caller.
     pop ax                  ; ax = min of array
     pop bx                  ; bx = max of array
     pop cx                  ; cx = median of array
