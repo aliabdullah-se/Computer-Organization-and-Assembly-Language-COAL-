@@ -11,6 +11,7 @@ start:
     int 0x21            ; Exit to DOS
 
 
+; The caller passes vertical length first, horizontal length second, and cleans both words.
 PrintPlus:
     push bp
     mov bp, sp
