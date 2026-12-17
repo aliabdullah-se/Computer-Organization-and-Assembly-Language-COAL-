@@ -1,2 +1,41 @@
-# Computer-Organization-and-Assembly-Language-COAL-
-This Repo Is Created to Organize the Interaction with computer using the Assembly Language in Nasm (Netwide Assembler) using the Intel IAPX8088 Simulation In DOSBox and using the AFD Debugger (Assembly Language Debugger)
+# Computer Organization and Assembly Language
+
+Coursework and practice programs for 16-bit x86 assembly. The repository includes lab handouts, NASM solutions, assignment exercises, and midterm practice for use with DOSBox and the AFD debugger.
+
+## Repository guide
+
+| Area | Contents |
+| --- | --- |
+| [Lab manuals](Manuals/README.md) | Eight handouts and solutions for Labs 1–3 |
+| [Practice](Practice/README.md) | Register and memory drills, branching, loops, and sorting exercises |
+| [Assignments](Assignments/README.md) | Assignment 2 and 3 solutions, plus the supplied materials |
+| [Midterm exercises](Assembly%20Language/README.md) | Stack frames, text-mode video, and array routines |
+| [DOSBox documentation](Documentation/README.txt) | Documentation shipped with the bundled emulator |
+
+## Assemble an exercise
+
+Use a Windows-compatible NASM on your `PATH`. From the repository root, build the Lab 2 summation exercise into the local `build` directory.
+
+```powershell
+New-Item -ItemType Directory -Force build | Out-Null
+nasm -f bin -o build\SUM.COM -l build\SUM.LST Manuals\SOL.Manual02\T7.asm
+```
+
+`-f bin` emits a flat binary. The source uses `[org 0x0100]` for the DOS `.COM` entry offset. The listing includes the emitted bytes and their source lines.
+
+## Run and debug in DOSBox
+
+Open the bundled `DOSBox.exe` or a current DOSBox installation. Replace the example path with your checkout location, then enter these commands in DOSBox.
+
+```text
+mount c "C:\path\to\COAL"
+c:
+cd \build
+SUM.COM
+```
+
+The example stores `1 + 2 + 3 + 4 + 5 + 6 = 21` in the word labeled `sum`. It exits without printing. While still in `C:\BUILD`, run `C:\AFD.EXE SUM.COM` to step through the loop and inspect that word before the DOS exit call.
+
+## Coursework notes
+
+Build each standalone source separately. A few files are exercise drafts, and some examples are intended for stepping through registers or memory in a debugger. The [practice](Practice/README.md#lab-3-practice) and [midterm](Assembly%20Language/README.md) indexes identify the known items that require work before they can be assembled or run.
