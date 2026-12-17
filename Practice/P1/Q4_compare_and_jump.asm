@@ -9,6 +9,7 @@ start:
     mov ax, [num1]
     mov bx, [num2]
 
+    ; JG requires a strictly greater signed value. Equal inputs take the decrement branch.
     cmp ax, bx
     jg increment
     jmp decrement
