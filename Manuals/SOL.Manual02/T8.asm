@@ -24,6 +24,8 @@ skip_inc:
     add bx, 2         ; Moving to the next word (2 bytes forward)
     loop freq_loop    ; Repeating for all elements
 
+    ; For target 2 the matching byte offsets are 0, 4, 8, 14 and 18.
+    ; At this store DX should be 5 and BX should be 20.
     mov [freq], dx    ; Storing final frequency
 
     mov ax, 0x4c00
