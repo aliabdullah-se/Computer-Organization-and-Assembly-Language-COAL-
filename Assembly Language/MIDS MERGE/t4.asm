@@ -36,6 +36,7 @@ horizontal:
     mov di, 20          ; 2 * (0 * 80 + 10)
     mov cx, [bp+6]      ; Length = 20
 
+; Both strokes write offset 1460 (row 9, column 10), so 60 stores light 59 cells.
 vertical:
     mov word [es:di], 0x0F2A
     add di, 160         ; Move down one row
