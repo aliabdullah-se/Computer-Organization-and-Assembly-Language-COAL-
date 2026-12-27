@@ -16,6 +16,8 @@ sq_loop:
     add ax, bx        ; Adding num to AX
     loop sq_loop      ; Repeating 'num' times
 
+    ; Only the low word survives. 255 squared fits, while 256 squared
+    ; wraps to zero even though every addition uses a positive addend.
     mov [square], ax  ; Storing the squared result
 
     mov ax, 0x4c00
