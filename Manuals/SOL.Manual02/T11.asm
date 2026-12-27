@@ -20,5 +20,7 @@ rev_loop:
     add di, 2         ; Moving DI forwards
     loop rev_loop
 
+    ; After copying Array1[0], SI wraps to FFFEh and DI reaches 12.
+    ; The loop ends before either offset is used again.
     mov ax, 0x4c00
     int 0x21
