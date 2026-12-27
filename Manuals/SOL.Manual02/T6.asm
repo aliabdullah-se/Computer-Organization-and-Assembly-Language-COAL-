@@ -24,5 +24,7 @@ reverse_loop:
 
 ; Variable declaration and arrays initialization
 
+; Six input bytes expand to twelve bytes holding the words 2 through 7.
+; A memory dump shows a zero high byte after each value.
 var1: db 7, 6, 5, 4, 3, 2       ; 6-byte source array
 var2: dw 0, 0, 0, 0, 0, 0       ; 6-word destination array (initialized to 0)
