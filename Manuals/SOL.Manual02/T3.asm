@@ -3,6 +3,8 @@
 [org 0x0100]
 
 ; AX copies two bytes at the given DS offset.
+    ; In a DOS COM process, offsets below 0100h lie in the program segment prefix.
+    ; The byte store at 002Fh therefore modifies DOS metadata.
     mov ax, [0x0025]    ;copied the content in ax
     mov [0x0FFF], ax    ;Moved the contents of ax
 
