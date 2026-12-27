@@ -3,6 +3,8 @@
 jmp start
 
 temp: dw 45
+; Decode category as 1 below zero, 2 from 0 through 24,
+; 3 from 25 through 69, and 4 from 70 upward.
 category: dw 0
 
 start:
