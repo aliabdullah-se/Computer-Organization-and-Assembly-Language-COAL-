@@ -24,6 +24,8 @@ x_greater:
     sub ax, bx
 
 store:
+    ; Interpret the magnitude as unsigned. The distance between -32768
+    ; and 32767 is FFFFh, which a signed debugger view displays as -1.
     mov [result], ax
 
     mov ax, 0x4c00
