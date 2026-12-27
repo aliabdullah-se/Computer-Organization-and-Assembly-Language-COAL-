@@ -32,6 +32,8 @@ inner_loop:
 
     mov ax, [si]
     mov bx, [si + 2]
+    ; JLE treats the pair as signed words and skips equal keys.
+    ; Equal elements therefore retain their original order.
     cmp ax, bx
     jle no_swap                ; conditional jump: already in order
 
