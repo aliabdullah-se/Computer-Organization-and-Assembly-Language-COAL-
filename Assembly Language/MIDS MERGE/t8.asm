@@ -34,6 +34,8 @@ inner:
     inc  di
     jmp  inner
 unique:
+    ; DX counts retained bytes among the SI bytes already examined.
+    ; The write can reach the current byte but cannot overwrite unread input.
     mov  di, dx
     mov  [bx+di], al      ; arr[w] = arr[i]
     inc  dx               ; w++
