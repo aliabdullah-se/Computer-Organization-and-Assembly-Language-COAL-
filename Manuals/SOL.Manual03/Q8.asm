@@ -4,6 +4,8 @@ jmp start
 
 arr: dw 4, 5, 8, 13, 15, 21, 22, 34, 40, 55
 n: dw 10
+; Membership is limited to this list. A value of 144 would be skipped
+; unless the table and fibcount were both extended.
 fib: dw 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89
 fibcount: dw 11
 sum: dw 0
