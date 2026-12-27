@@ -11,6 +11,8 @@ start:
     mov dx, [nums + 4]
 
     ; JB compares unsigned words. AX carries the smallest value seen so far.
+    ; For example, FFFFh ranks above 8 here even though the same bits
+    ; would represent -1 in a signed comparison.
     cmp ax, bx
     jb skip1
     mov ax, bx        ; ax = min(nums[0], nums[1])
