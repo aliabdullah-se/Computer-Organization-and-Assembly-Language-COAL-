@@ -35,6 +35,7 @@ horizontal:
     mov di, 20              ; 2 * column 10
     mov cx, [bp+6]          ; Vertical length = 20
 
+; Each row spans 80 cells of two bytes. A stride of 160 keeps the column fixed.
 vertical:
     mov word [es:di], 0x0F2A
     add di, 160             ; Move down one screen row
