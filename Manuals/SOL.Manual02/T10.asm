@@ -22,5 +22,6 @@ fib_loop:
     add si, 2         ; Moving to the next word slot
     loop fib_loop
 
+    ; The last store writes F(9) = 34 at Fib + 18. SI now points past the array.
     mov ax, 0x4c00
     int 0x21
