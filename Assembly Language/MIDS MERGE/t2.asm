@@ -9,6 +9,7 @@ X:            dw 2
 N:            dw 2
 Result:       dw 0
 
+; With X = 2 the three terms contribute 3, 8 and 20. Inspect Result for 31 after the call.
 start:
     push word [N]
     push word [X]
