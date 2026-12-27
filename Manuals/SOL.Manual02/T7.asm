@@ -7,6 +7,8 @@ N: dw 6
 sum: dw 0
 
 start:
+    ; The body runs before LOOP tests CX. Starting at zero would wrap
+    ; the counter to FFFFh on the first decrement and run 65536 additions.
     mov cx, [N]       ; Initializing loop counter with N
     mov ax, 0         ; Clearing AX to act as the accumulator
 
