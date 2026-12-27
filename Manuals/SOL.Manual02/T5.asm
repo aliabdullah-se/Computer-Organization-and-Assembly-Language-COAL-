@@ -7,6 +7,8 @@
 
     mov bx, 0x0FFF       ;   0     0     0    0
 
+    ; MOV preserves the incoming flags. The first ADD yields FFFFh,
+    ; then adding 0FFFh wraps to 0FFEh with carry and no signed overflow.
     add ax, 0xEDAB       ;   0     0     1    0
 
     add ax, bx           ;   0     1     0    0
