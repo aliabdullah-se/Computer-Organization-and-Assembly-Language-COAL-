@@ -10,6 +10,8 @@ Mr1: db 0,0,0,0
 Mr2: db 0,0,0,0             ; 0,a,b,0
 Mr3: db 0,0,0,0             ; 0,c,d,0
 Mr4: db 0,0,0,0
+; Reversing both axes of the inner square rotates the kernel 180 degrees.
+; The window can then read both matrices in the same direction.
 Nr1: db 0,0                 ; d,c
 Nr2: db 0,0                 ; b,a
 Or1: dw 0,0,0
