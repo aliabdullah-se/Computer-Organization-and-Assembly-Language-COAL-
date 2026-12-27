@@ -18,6 +18,8 @@ loop_start:
 
     mov ax, [num]
     mov dx, [counter]
+    ; MUL produces DX:AX. The table keeps AX alone, so DX must
+    ; be zero for a stored word to represent the full unsigned product.
     mul dx                    ; ax = num * counter
     mov [bx], ax
     add bx, 2
