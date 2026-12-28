@@ -11,5 +11,7 @@
     add ax, bx
 
 ; Inspect AX for the final sum of 20 before the exit sequence.
+    ; MOV sets AL to zero here. The companion act3(2) version adds
+    ; 4C00h instead, so its DOS return code retains the computed sum.
     mov ax, 0x4c00 ;to terminate the program
     int 0x21
