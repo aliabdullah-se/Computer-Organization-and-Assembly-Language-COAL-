@@ -40,6 +40,8 @@
 
     mov ax, num3+2
     mov ax, 0
+    ; The stored bytes are 07 06 05 04 in increasing address order.
+    ; Reading the last pair as a little-endian word yields AX = 0405h.
     mov ax, [num3+2]
     mov ax, 0
     mov al, [num3+2]
