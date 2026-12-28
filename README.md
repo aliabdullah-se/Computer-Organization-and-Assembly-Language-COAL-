@@ -36,6 +36,17 @@ SUM.COM
 
 The example stores `1 + 2 + 3 + 4 + 5 + 6 = 21` in the word labeled `sum`. It exits without printing. While still in `C:\BUILD`, run `C:\AFD.EXE SUM.COM` to step through the loop and inspect that word before the DOS exit call.
 
+## Check your first debugger run
+
+In [T7.asm](Manuals/SOL.Manual02/T7.asm), pause immediately after each `ADD AX, CX`. Read both registers before `LOOP` decrements the counter.
+
+| Iteration | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| CX (decimal) | 6 | 5 | 4 | 3 | 2 | 1 |
+| AX (hex) | 0006 | 000B | 000F | 0012 | 0014 | 0015 |
+
+After the store, look for bytes `15 00` at `sum`. The DOS exit sequence overwrites AX, so the memory view is the better final checkpoint.
+
 ## Coursework notes
 
 Build each standalone source separately. A few files are exercise drafts, and some examples are intended for stepping through registers or memory in a debugger. The [practice](Practice/README.md#lab-3-practice) and [midterm](Assembly%20Language/README.md) indexes identify the known items that require work before they can be assembled or run.
