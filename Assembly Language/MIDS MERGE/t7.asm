@@ -23,5 +23,7 @@ notmax:
 notmin:
     inc  si
     loop next
+    ; The debugger shows BX as 0109h because the minimum occupies the
+    ; high byte and the maximum occupies the low byte.
     mov  ax, 0x4c00       ; BL = 9, BH = 1
     int  0x21
