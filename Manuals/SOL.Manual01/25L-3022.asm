@@ -4,6 +4,8 @@
     mov ax, 5       ;AX = 5
     mov bx, 10      ;BX = 10
     add ax, bx      ;AX = AX + BX
+    ; The first ADD leaves 000Fh in AX. Replacing BX now preserves
+    ; that partial sum and the next ADD doubles it to 001Eh.
     mov bx, 15      ;BX = 15
     add ax, bx      ; AX = AX + BX.
 
