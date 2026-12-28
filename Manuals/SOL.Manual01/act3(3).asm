@@ -13,6 +13,8 @@
     mov bx, dx    ; Restore the original CX into BX.
 
 ; Check the rotated AX, BX, and CX before setting up DOS termination.
+    ; After rotation the hexadecimal register view reads AX=000F,
+    ; BX=0019 and CX=0005. DX still contains the saved copy of CX's old value.
     add ax, 0x4c00 ; program termination
     int 0x21
 
