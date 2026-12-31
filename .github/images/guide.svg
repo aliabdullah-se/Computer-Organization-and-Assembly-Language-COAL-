@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="142" viewBox="0 0 1000 142" role="img" aria-labelledby="title">
+<title id="title">NASM · Assemble .asm  /  DOSBox · Run the .COM file  /  Debugger · Inspect AX and CX</title>
+<rect width="1000" height="142" rx="16" fill="#102b31"/>
+<path d="M32 1H968" stroke="#7ee2ff" stroke-width="2" opacity=".7"/>
+<g transform="translate(34 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#7ee2ff" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M7 7L2 12L7 17M17 7L22 12L17 17M14 4L10 20" fill="none" stroke="#7ee2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">NASM</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Assemble .asm</text></g>
+<path d="M287 71H304M297 64L304 71L297 78" fill="none" stroke="#7ee2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(362 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#7ee2ff" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M5 5H19V19H5ZM9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22" fill="none" stroke="#7ee2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">DOSBox</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Run the .COM file</text></g>
+<path d="M287 71H304M297 64L304 71L297 78" fill="none" stroke="#7ee2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(690 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#7ee2ff" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L22 22" fill="none" stroke="#7ee2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Debugger</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Inspect AX and CX</text></g>
+</g>
+</svg>
